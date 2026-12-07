@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Booking on another domain, no cross-domain linking</title><script src="helpers.js"></script></head>
+<body><h1>Book on our booking site</h1>
+<a href="https://book.acme-shop-booking.net/start">Book now</a>
+<a href="https://www.facebook.com/example">Facebook</a>
+<a href="https://help.someone-else.com/faq">Help center run by a vendor</a>
+<script>
+gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+gtm('GTM-XDOM111');
+ga4('G-XDOM1234','page_view','&gcs=G111');
+adsRemarketing('777888999');
+conversionLinker();
+</script></body></html>

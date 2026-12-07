@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A script logs the landing URL, but no conversion linker</title><script src="helpers.js"></script></head>
+<body><h1>Real bug from a live site: a URL log was counted as a saved gclid</h1>
+<script>
+gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+gtm('GTM-LOGR111');
+ga4('G-LOGR1234','page_view','&gcs=G111');
+adsRemarketing('333444555');
+var v={}; v[location.href]=Date.now(); localStorage.setItem('socialproof.visits', JSON.stringify(v));
+</script></body></html>

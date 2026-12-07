@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shopify custom pixel sandbox</title><script src="/helpers.js"></script></head>
+<body><script>
+// Like the real custom pixel seen on a Shopify store: page_location is the sandbox
+// address, and its Google Ads hits report consent mode on with only one signal declared.
+ga4('G-SHOP1234','page_view','&gcd=13l3l3l3l1l1&dl='+encodeURIComponent(location.href));
+ga4('G-SHOP1234','scroll','&gcd=13l3l3l3l1l1&dl='+encodeURIComponent(location.href));
+hit('https://googleads.g.doubleclick.net/pagead/viewthroughconversion/555666777/?random=2&frm=2&gcd=13l3l3R3l5l1&url='+encodeURIComponent(parent.location.href));
+</script></body></html>

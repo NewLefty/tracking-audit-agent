@@ -1,0 +1,55 @@
+{
+  "_comment": "Fixtures. Ones marked 'Real bug' reproduce a false positive or false negative found on a real site in December 2026.",
+  "good.html": {
+    "mustExclude": ["no_tracking_found", "ga4_missing", "ga4_duplicate_page_view", "consent_mode_missing", "consent_mode_v2_incomplete", "cmp_without_consent_mode", "meta_pixel_missing_event_id", "meta_duplicate_pageview", "gclid_not_stored", "fbclid_not_stored", "forms_without_click_id_fields", "forms_missing_braid_fields", "tracking_requests_failed", "thank_you_no_conversion"],
+    "maxHighOrMedium": 0
+  },
+  "duplicate-ga4.html": { "mustInclude": ["ga4_duplicate_page_view"], "mustExclude": ["consent_mode_missing", "ga4_missing"] },
+  "no-consent.html": { "mustInclude": ["consent_mode_missing"], "mustExclude": ["cmp_without_consent_mode", "ga4_missing"] },
+  "cmp-no-consent.html": { "mustInclude": ["cmp_without_consent_mode"], "mustExclude": ["consent_mode_missing"] },
+  "meta-problems.html": { "mustInclude": ["meta_pixel_missing_event_id", "meta_duplicate_pageview", "fbclid_not_stored"], "mustExclude": ["meta_script_no_events"] },
+  "click-ids-lost.html": { "mustInclude": ["gclid_not_stored", "fbclid_not_stored", "forms_without_click_id_fields"], "mustExclude": ["meta_pixel_missing_event_id"] },
+  "no-tracking.html": { "mustInclude": ["no_tracking_found"], "mustExclude": ["forms_without_click_id_fields", "consent_mode_missing"] },
+  "gtm-without-ga4.html": { "mustInclude": ["ga4_missing"], "mustExclude": ["no_tracking_found", "consent_mode_missing"] },
+
+  "consent-denied-cookieless.html": {
+    "_why": "Real bug (a live site): the Google Ads tag only sent a cookieless /ccm/collect ping, and the tool said no Google Ads tag.",
+    "mustInclude": ["consent_denied_by_default"],
+    "mustExclude": ["no_google_ads_tag", "gclid_not_stored", "consent_mode_missing", "cmp_without_consent_mode", "consent_mode_v2_incomplete"],
+    "workingIncludes": ["Google Ads tag present (AW-716000000)", "The site saves gclid in its own storage (gclid)", "with all four v2 signals set"]
+  },
+  "url-logger-not-gclid.html": {
+    "_why": "Real bug (a live site): any script that logged the landing URL made the tool report the gclid as saved.",
+    "mustInclude": ["gclid_not_stored"],
+    "workingExcludes": ["gclid saved"]
+  },
+  "shopify-custom-pixel.html": {
+    "_why": "Real bugs (a Shopify store): sandboxed custom pixel hits not flagged, newsletter signup treated as a lead form, Shopify app tags called hardcoded, consent read from the sandbox pixel instead of the page.",
+    "mustInclude": ["ga4_duplicate_page_view", "ga4_sandbox_page_location"],
+    "mustExclude": ["hardcoded_tags_no_gtm", "forms_without_click_id_fields", "consent_mode_missing", "consent_mode_v2_incomplete"],
+    "evidenceIncludes": { "ga4_duplicate_page_view": "1 from the page itself", "ga4_sandbox_page_location": "also sends at least 1 Google Ads hit" },
+    "workingIncludes": ["Platform: Shopify.", "Consent mode active as Google tags report it (gcd=13t3t3t3t5l1), with all four v2 signals set"]
+  },
+  "meta-auto-eid.html": {
+    "_why": "Real bug (clickconvrt.com): a pixel-generated ob3_plugin-set event ID was reported as Conversions API ready.",
+    "mustInclude": ["meta_event_id_auto_generated"],
+    "mustExclude": ["meta_pixel_missing_event_id"],
+    "workingExcludes": ["Meta events carry event IDs"]
+  },
+
+  "consent-v2-incomplete.html": { "mustInclude": ["consent_mode_v2_incomplete"], "mustExclude": ["consent_mode_missing"], "evidenceIncludes": { "consent_mode_v2_incomplete": "ad_user_data and ad_personalization" } },
+  "consent-v2-datalayer-only.html": { "mustInclude": ["consent_mode_v2_incomplete"], "mustExclude": ["consent_mode_missing"] },
+  "consent-via-template.html": { "mustExclude": ["consent_mode_missing", "consent_mode_v2_incomplete", "cmp_without_consent_mode"], "workingIncludes": ["Consent mode active as Google tags report it (gcd=13t3t3t3t5l1), with all four v2 signals set"] },
+
+  "cross-domain-lost.html": { "fakeOrigin": true, "mustInclude": ["cross_domain_links_not_decorated"], "evidenceIncludes": { "cross_domain_links_not_decorated": "book.acme-shop-booking.net" }, "evidenceExcludes": { "cross_domain_links_not_decorated": "someone-else" } },
+  "cross-domain-linked.html": { "fakeOrigin": true, "mustExclude": ["cross_domain_links_not_decorated"], "workingIncludes": ["Cross-domain linking adds _gl to links to: book.acme-shop-booking.net"] },
+
+  "braid-lost.html": { "opts": { "googleClickId": "gbraid" }, "mustInclude": ["gbraid_wbraid_not_stored"], "mustExclude": ["gclid_not_stored"], "evidenceIncludes": { "gbraid_wbraid_not_stored": "gbraid=AUDIT_TEST_GBRAID_789" } },
+  "braid-stored.html": { "opts": { "googleClickId": "wbraid" }, "mustExclude": ["gbraid_wbraid_not_stored", "gclid_not_stored"], "workingIncludes": ["wbraid saved on landing"] },
+  "braid-stored.html#gbraid": { "opts": { "googleClickId": "gbraid" }, "mustExclude": ["gbraid_wbraid_not_stored"], "workingIncludes": ["gbraid saved on landing"] },
+  "forms-gclid-only.html": { "mustInclude": ["forms_missing_braid_fields"], "mustExclude": ["forms_without_click_id_fields"] },
+
+  "thank-you-no-conversion.html": { "opts": { "pageRole": "thank_you" }, "mustInclude": ["thank_you_no_conversion"] },
+  "thank-you-no-conversion.html#as-landing": { "mustExclude": ["thank_you_no_conversion"] },
+  "thank-you-converts.html": { "opts": { "pageRole": "thank_you" }, "mustExclude": ["thank_you_no_conversion"], "workingIncludes": ["Thank-you page sends conversions to: GA4 (page_view, generate_lead); Google Ads (AW-111222333/AbCdEfGhIjK); Meta (PageView, Lead)"] }
+}

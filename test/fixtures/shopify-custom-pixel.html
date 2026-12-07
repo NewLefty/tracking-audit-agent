@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shopify store with app plus custom pixel</title><script src="helpers.js"></script></head>
+<body><h1>Real bugs from a Shopify store: Shopify sandbox hits, newsletter form, app-installed tags</h1>
+<iframe src="/web-pixels@a1b2c3/custom/web-pixel-1@1/sandbox/modern/" style="display:none"></iframe>
+<form action="/search"><input name="q" type="search"></form>
+<form action="/contact#newsletter-form-footer"><input type="hidden" name="form_type" value="customer"><input type="hidden" name="contact[tags]" value="newsletter"><input name="contact[email]" type="email"><button>Subscribe</button></form>
+<script>
+loadScript('https://cdn.shopify.com/s/files/1/theme.js');
+gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+loadScript('https://www.googletagmanager.com/gtag/js?id=G-SHOP1234');
+loadScript('https://www.googletagmanager.com/gtag/js?id=AW-555666777');
+ga4('G-SHOP1234','page_view','&gcs=G111&gcd=13t3t3t3t5l1');
+adsRemarketing('555666777');
+conversionLinker();
+metaPixel('900000000000010','PageView','sh-1234');
+metaSetFbc();
+</script></body></html>

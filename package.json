@@ -1,0 +1,23 @@
+{
+  "name": "tracking-audit-agent",
+  "version": "0.2.0",
+  "description": "Portfolio project: audits a website's tracking setup (Google Tag Manager, GA4, Google Ads, Meta pixel, consent mode, click ID capture) and exposes it to Claude as an MCP server.",
+  "type": "module",
+  "bin": {
+    "tracking-audit": "src/cli.js",
+    "tracking-audit-mcp": "src/mcp-server.js"
+  },
+  "scripts": {
+    "audit": "node src/cli.js",
+    "mcp": "node src/mcp-server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "^1.65.2",
+    "zod": "^4.6.7"
+  }
+}

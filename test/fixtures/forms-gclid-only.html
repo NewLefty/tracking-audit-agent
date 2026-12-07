@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lead form captures gclid only</title><script src="helpers.js"></script></head>
+<body><h1>Lead form with a gclid field but no gbraid or wbraid</h1>
+<form action="/lead"><input name="name"><input name="email" type="email"><input type="hidden" name="gclid" id="gclid"><button>Send</button></form>
+<script>
+gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+gtm('GTM-FORM111');
+ga4('G-FORM1234','page_view','&gcs=G111');
+adsRemarketing('343434343');
+conversionLinker();
+document.getElementById('gclid').value = qp('gclid') || '';
+</script></body></html>

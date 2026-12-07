@@ -1,0 +1,269 @@
+{
+  "url": "https://shop.example.com/",
+  "finalUrl": "https://shop.example.com/?gclid=AUDIT_TEST_GCLID_123&fbclid=AUDIT_TEST_FBCLID_456",
+  "pageTitle": "Example Shopify store (name removed)",
+  "scannedAt": "2026-12-04T22:54:51.253Z",
+  "durationMs": null,
+  "pageRole": "landing",
+  "landedWithClickIds": {
+    "gclid": "AUDIT_TEST_GCLID_123",
+    "fbclid": "AUDIT_TEST_FBCLID_456"
+  },
+  "requestCount": 566,
+  "counts": {
+    "high": 1,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "id": "ga4_duplicate_page_view",
+      "severity": "high",
+      "title": "GA4 page_view fires more than once on a single page load",
+      "evidence": "G-AAAA111111: 2 page_view hits (1 from a Shopify custom pixel, 1 from the page itself)",
+      "fix": "Usually a Google tag in Google Tag Manager plus a hardcoded gtag.js, a page_view event tag on top of the Google tag, or on Shopify the Google & YouTube app plus a custom pixel in Customer Events. Keep one source. Pageviews and sessions are inflated until fixed."
+    },
+    {
+      "id": "ga4_sandbox_page_location",
+      "severity": "medium",
+      "title": "GA4 records Shopify's sandbox address instead of the real page",
+      "evidence": "2 GA4 hit(s) (page_view, scroll) report page_location as /web-pixels@0000000/custom/web-pixel-1@10/sandbox/moder. The same custom pixel also sends at least 4 Google Ads hit(s), so the Google Ads tag runs twice too.",
+      "fix": "A Shopify custom pixel sends GA4 from its sandbox iframe. Set page_location from the event context (event.context.document.location.href) in the pixel code, or remove the custom pixel if the Google & YouTube app already sends GA4. Until then, page reports show sandbox paths instead of real pages."
+    }
+  ],
+  "working": [
+    "Platform: Shopify.",
+    "GA4 sending data (G-AAAA111111); events seen: page_view, scroll.",
+    "Consent mode default set: {\"ad_storage\":\"granted\",\"ad_user_data\":\"granted\",\"ad_personalization\":\"granted\",\"analytics_storage\":\"granted\"}.",
+    "Consent mode active as Google tags report it (gcd=13t3t3t3t5l1), with all four v2 signals set.",
+    "Google Ads tag present (AW-1000000001).",
+    "gclid saved on landing where Google Ads reads it (_gcl_* cookie or _gcl_ls).",
+    "Meta pixel sending events (1000000000000001).",
+    "Meta events carry event IDs set by the site or its platform (needed for Conversions API dedup).",
+    "fbclid saved as _fbc."
+  ],
+  "detected": {
+    "gtmContainers": [],
+    "gtagLoaders": [
+      {
+        "id": "G-AAAA111111",
+        "host": "www.googletagmanager.com"
+      },
+      {
+        "id": "GT-AAAA1111",
+        "host": "www.googletagmanager.com"
+      },
+      {
+        "id": "AW-1000000001",
+        "host": "www.googletagmanager.com"
+      }
+    ],
+    "ga4Events": [
+      {
+        "tid": "G-AAAA111111",
+        "event": "page_view",
+        "gcs": null,
+        "gcd": "13l3l3l3l1l1",
+        "consent": null,
+        "firstParty": false,
+        "sandboxed": true
+      },
+      {
+        "tid": "G-AAAA111111",
+        "event": "page_view",
+        "gcs": "G111",
+        "gcd": "13t3t3t3t5l1",
+        "consent": {
+          "ad_storage": "granted",
+          "analytics_storage": "granted"
+        },
+        "firstParty": false,
+        "sandboxed": false
+      },
+      {
+        "tid": "G-AAAA111111",
+        "event": "scroll",
+        "gcs": null,
+        "gcd": "13l3l3l3l1l1",
+        "consent": null,
+        "firstParty": false,
+        "sandboxed": true
+      }
+    ],
+    "platform": "Shopify",
+    "googleAds": [
+      {
+        "accountId": "AW-1000000001",
+        "kind": "remarketing",
+        "label": null,
+        "hasUserData": false,
+        "gcs": null,
+        "host": "googleads.g.doubleclick.net",
+        "sandboxed": true
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "ping",
+        "label": null,
+        "hasUserData": false,
+        "gcs": "G1--",
+        "host": "www.google.com",
+        "sandboxed": true
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "remarketing",
+        "label": null,
+        "hasUserData": false,
+        "gcs": null,
+        "host": "www.google.com",
+        "sandboxed": true
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "remarketing",
+        "label": null,
+        "hasUserData": false,
+        "gcs": null,
+        "host": "googleads.g.doubleclick.net",
+        "sandboxed": false
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "ping",
+        "label": null,
+        "hasUserData": false,
+        "gcs": "G1--",
+        "host": "www.google.com",
+        "sandboxed": true
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "remarketing",
+        "label": null,
+        "hasUserData": false,
+        "gcs": null,
+        "host": "www.google.com",
+        "sandboxed": false
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "remarketing",
+        "label": null,
+        "hasUserData": false,
+        "gcs": null,
+        "host": "googleads.g.doubleclick.net",
+        "sandboxed": false
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "ping",
+        "label": null,
+        "hasUserData": false,
+        "gcs": "G111",
+        "host": "www.google.com",
+        "sandboxed": false
+      },
+      {
+        "accountId": "AW-1000000001",
+        "kind": "remarketing",
+        "label": null,
+        "hasUserData": false,
+        "gcs": null,
+        "host": "www.google.com",
+        "sandboxed": false
+      }
+    ],
+    "metaPixel": {
+      "scriptLoaded": true,
+      "events": [
+        {
+          "pixelId": "1000000000000001",
+          "event": "PageView",
+          "eventId": "sh-00000000"
+        }
+      ]
+    },
+    "consentDefault": {
+      "ad_storage": "granted",
+      "ad_user_data": "granted",
+      "ad_personalization": "granted",
+      "analytics_storage": "granted"
+    },
+    "consentUpdate": null,
+    "consentModeSignals": {
+      "raw": "13l3l3R3l5l1",
+      "active": true,
+      "ad_storage": {
+        "default": "unset",
+        "update": "unset",
+        "effective": "unset"
+      },
+      "analytics_storage": {
+        "default": "unset",
+        "update": "unset",
+        "effective": "unset"
+      },
+      "ad_user_data": {
+        "default": "unset",
+        "update": "unset",
+        "effective": "unset"
+      },
+      "ad_personalization": {
+        "default": "unset",
+        "update": "unset",
+        "effective": "unset"
+      },
+      "host": "googleads.g.doubleclick.net"
+    },
+    "consentBanners": [],
+    "otherTags": [
+      "Klaviyo",
+      "Microsoft Clarity",
+      "Microsoft Ads (UET)",
+      "Snap pixel",
+      "TikTok pixel",
+      "Google Merchant Center tag"
+    ],
+    "dataLayerEvents": [
+      "gtm.dom",
+      "gtm.load"
+    ],
+    "crossDomainLinks": [
+      {
+        "host": "discountify.id.me",
+        "decorated": false,
+        "href": "https://discountify.id.me/..."
+      },
+      {
+        "host": "contact.gorgias.help",
+        "decorated": false,
+        "href": "https://contact.gorgias.help/..."
+      },
+      {
+        "host": "open.spotify.com",
+        "decorated": false,
+        "href": "https://open.spotify.com/..."
+      }
+    ],
+    "trackingCookies": [
+      "_uetsid",
+      "_ga",
+      "_gcl_au",
+      "_ga_BBBB222222",
+      "_ga_AAAA111111",
+      "_ttp",
+      "_gcl_aw",
+      "_fbc",
+      "_fbp"
+    ]
+  },
+  "limits": [
+    "One page load only, as a first-time visitor who never answers the cookie banner.",
+    "Sees browser tags only. Server-side events (Conversions API, Measurement Protocol, offline uploads) are invisible from outside.",
+    "Conversions that fire after a form submit or purchase are not triggered. Audit the thank-you page itself (page role thank_you) to see those.",
+    "The visit carries test click IDs, so it shows up in the site's analytics as an ad visit. Auditing a thank-you page can record a test conversion: only do that on sites you own or have permission to test.",
+    "Consent defaults can depend on the visitor's region. This scan sees the defaults for wherever the scanning machine is."
+  ]
+}

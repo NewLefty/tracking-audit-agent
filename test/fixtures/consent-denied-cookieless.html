@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Consent denied by default, cookieless Google Ads ping</title><script src="helpers.js"></script></head>
+<body><h1>Real bug from a live site: Google Ads tag only visible as a cookieless ping</h1>
+<script>
+gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+loadScript('https://cmp.osano.com/abc/osano.js');
+gtm('GTM-DENY111');
+ga4('G-DENY1234','page_view','&gcs=G100&gcd=13p3p3p3p5l1');
+adsPing('716000000','&gcd=13p3p3p3p5l1');
+document.cookie='gclid='+qp('gclid')+'; path=/';
+</script></body></html>
