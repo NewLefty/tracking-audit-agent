@@ -2,6 +2,10 @@
 
 **Portfolio project, not production.** An MCP server that lets Claude audit a website's ad and analytics tracking: Google Tag Manager, GA4, Google Ads, the Meta pixel, Google consent mode v2, and whether ad click IDs survive the landing. It loads a page in a headless browser the way a visitor arriving from an ad would, reads every network request, and returns findings with evidence and a fix for each.
 
+![Sample audit report listing a duplicate GA4 page_view and a Shopify sandbox address problem, each with evidence and a fix](docs/images/sample-report.png)
+
+*Part of a real report on a Shopify store, with its address and IDs replaced.*
+
 It runs on its own from the command line too. It is not a hosted service.
 
 ## Status
@@ -106,7 +110,7 @@ The MCP tools refuse private and local addresses, so they can't be pointed at a 
 
 ## Example report
 
-From a real scan of clickconvrt.com, my own site, on December 4, 2026 ([full report](examples/clickconvrt.com.md), [raw result](examples/clickconvrt.com.json)):
+From a real scan of my own site on December 4, 2026, with the address and tag IDs replaced by placeholders ([full report](examples/my-site.md), [raw result](examples/my-site.json)):
 
 > **Medium: Google consent mode is not set up**
 >

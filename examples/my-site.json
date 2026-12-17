@@ -1,7 +1,7 @@
 {
-  "url": "https://clickconvrt.com/",
-  "finalUrl": "https://clickconvrt.com/?gclid=AUDIT_TEST_GCLID_123&fbclid=AUDIT_TEST_FBCLID_456",
-  "pageTitle": "ClickConvrt | Marketing for local businesses",
+  "url": "https://my-site.example/",
+  "finalUrl": "https://my-site.example/?gclid=AUDIT_TEST_GCLID_123&fbclid=AUDIT_TEST_FBCLID_456",
+  "pageTitle": "My site",
   "scannedAt": "2026-12-04T22:54:35.422Z",
   "durationMs": null,
   "pageRole": "landing",
@@ -33,30 +33,30 @@
     }
   ],
   "working": [
-    "Google Tag Manager installed (GTM-MJPNZGT7).",
-    "GA4 sending data (G-H9ZL7PXD24); events seen: page_view.",
-    "Google Ads tag present (AW-18544551743).",
+    "Google Tag Manager installed (GTM-AAAA111).",
+    "GA4 sending data (G-AAAA111111); events seen: page_view.",
+    "Google Ads tag present (AW-1000000001).",
     "gclid saved on landing where Google Ads reads it (_gcl_* cookie or _gcl_ls).",
-    "Meta pixel sending events (1921580922585692).",
+    "Meta pixel sending events (100000000000001).",
     "fbclid saved as _fbc."
   ],
   "detected": {
     "gtmContainers": [
       {
-        "id": "GTM-MJPNZGT7",
+        "id": "GTM-AAAA111",
         "host": "www.googletagmanager.com",
         "firstParty": false
       }
     ],
     "gtagLoaders": [
       {
-        "id": "G-H9ZL7PXD24",
+        "id": "G-AAAA111111",
         "host": "www.googletagmanager.com"
       }
     ],
     "ga4Events": [
       {
-        "tid": "G-H9ZL7PXD24",
+        "tid": "G-AAAA111111",
         "event": "page_view",
         "gcs": null,
         "gcd": "13l3l3l3l1l1",
@@ -68,7 +68,7 @@
     "platform": null,
     "googleAds": [
       {
-        "accountId": "AW-18544551743",
+        "accountId": "AW-1000000001",
         "kind": "remarketing",
         "label": null,
         "hasUserData": false,
@@ -77,7 +77,7 @@
         "sandboxed": false
       },
       {
-        "accountId": "AW-18544551743",
+        "accountId": "AW-1000000001",
         "kind": "ping",
         "label": null,
         "hasUserData": false,
@@ -86,7 +86,7 @@
         "sandboxed": false
       },
       {
-        "accountId": "AW-18544551743",
+        "accountId": "AW-1000000001",
         "kind": "remarketing",
         "label": null,
         "hasUserData": false,
@@ -99,7 +99,7 @@
       "scriptLoaded": true,
       "events": [
         {
-          "pixelId": "1921580922585692",
+          "pixelId": "100000000000001",
           "event": "PageView",
           "eventId": "ob3_plugin-set_727f9718172e8c248fe68484a4da13faebf03db4a791dd044f5b7b7fc15d4e67"
         }
@@ -145,7 +145,7 @@
     "trackingCookies": [
       "_gcl_au",
       "_gcl_aw",
-      "_ga_H9ZL7PXD24",
+      "_ga_AAAA111111",
       "_ga",
       "_fbc",
       "_fbp"

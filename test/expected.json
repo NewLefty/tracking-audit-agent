@@ -31,7 +31,7 @@
     "workingIncludes": ["Platform: Shopify.", "Consent mode active as Google tags report it (gcd=13t3t3t3t5l1), with all four v2 signals set"]
   },
   "meta-auto-eid.html": {
-    "_why": "Real bug (clickconvrt.com): a pixel-generated ob3_plugin-set event ID was reported as Conversions API ready.",
+    "_why": "Real bug (my own site): a pixel-generated ob3_plugin-set event ID was reported as Conversions API ready.",
     "mustInclude": ["meta_event_id_auto_generated"],
     "mustExclude": ["meta_pixel_missing_event_id"],
     "workingExcludes": ["Meta events carry event IDs"]
