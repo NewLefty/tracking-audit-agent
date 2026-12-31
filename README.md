@@ -10,18 +10,19 @@ It runs on its own from the command line too. It is not a hosted service.
 
 ## Status
 
-- **Built and tested 2026-12-04.** 30 automated tests pass, all offline against local practice pages (rechecked on a fresh install 2026-12-07).
+- **Built and tested 2026-12-04.** 30 automated tests pass, all offline against local practice pages (rechecked on a fresh install 2026-12-07). Bot-block detection added 2026-12-30; 34 tests pass.
 - **Run on three real public sites** (my own site, a Shopify store and one more), with each real bug it found turned into a test. Two of those reports are in [examples/](examples/).
 - **Not yet done:** confirming its accuracy on my own site in GA4 Realtime and Meta Test Events. Never used for a client. Read-only, public pages only.
 
 ## What it checks
 
-26 checks. Each finding carries the evidence it was based on (the request, cookie or consent string it saw) and a fix.
+27 checks. Each finding carries the evidence it was based on (the request, cookie or consent string it saw) and a fix.
 
 | Check | Severity | What it means |
 |---|---|---|
+| `page_blocked` | high | The site's bot protection blocked the scan, so tracking results are not reliable. When this fires, the other checks are skipped |
 | `page_load_failed` | high | The page did not finish loading |
-| `no_tracking_found` | high | No Google Tag Manager, GA4, Google Ads or Meta tracking found |
+| `no_tracking_found` | high | No Google Tag Manager, GA4, Google Ads or Meta tracking found on a page that loaded normally |
 | `multiple_gtm_containers` | medium | More than one Google Tag Manager container loads |
 | `hardcoded_tags_no_gtm` | low | Google tags hardcoded instead of managed in Google Tag Manager (skipped on Shopify, where apps install them) |
 | `ga4_missing` | high | Google Tag Manager loads but no GA4 data is sent |
@@ -61,7 +62,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` runs 30 tests. 24 load local test pages in a real browser with every outside request blocked, so nothing is sent to Google or Meta.
+`npm test` runs 34 tests. 27 load local test pages in a real browser with every outside request blocked, so nothing is sent to Google or Meta.
 
 ## Use it from the command line
 
@@ -134,6 +135,7 @@ Every Google tag hit carries a `gcd` value that records, for each of the four co
 - Consent defaults can depend on the visitor's region. The scan sees the defaults for wherever it runs.
 - Cross-domain linking is only judged on domains that contain the site's brand name (for acme.com, a link to book.acme-booking.net). A booking domain with an unrelated name is not checked.
 - Every scan is a real visit with test click IDs, so it appears in the site's analytics as an ad visit. Auditing a thank-you page can record a test conversion. Only audit thank-you pages on sites you own or have permission to test.
+- Some sites (often car dealers and large brands) use bot protection such as Akamai or Cloudflare that refuses headless browsers. The scan then sees only a short block page. It recognizes this from the page's HTTP status (401, 403, 429 or 503) or from block-page wording on a small page, and reports `page_blocked` instead of tracking findings. Check those sites in a normal browser. A block page that answers 200 and uses wording the tool doesn't know could still slip through.
 - Shopify custom pixel hits are recognized by the sandbox frame they come from. Other platforms that run tags in iframes are not specially handled.
 
 ## Project layout

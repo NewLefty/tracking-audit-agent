@@ -136,7 +136,61 @@ function conversionsByPlatform(f) {
 // Community reports (Stape forum, 2022-2023) tie it to the pixel itself, not the site.
 const AUTO_META_EID = /^ob3_plugin-set_/;
 
+// Bot protection: some sites (Akamai, Cloudflare and others, common on dealer and
+// enterprise sites) refuse automated browsers and serve a short block page instead.
+// Then the scan sees no tags at all, which must not be reported as "no tracking".
+const BLOCK_STATUS = new Set([401, 403, 429, 503]);
+const BOT_WALL = [
+  [/errors\.edgesuite\.net|akamai|reference #\d+\.[0-9a-f]+/i, 'Akamai'],
+  [/attention required|just a moment\.\.\.|checking your browser|cf-chl|cloudflare ray id/i, 'Cloudflare'],
+  [/incapsula|imperva|pardon our interruption/i, 'Imperva'],
+  [/px-captcha|press (and|&) hold|perimeterx/i, 'HUMAN (PerimeterX)'],
+  [/datadome/i, 'DataDome'],
+  [/access denied|you have been blocked|request (unsuccessful|blocked)|403 forbidden/i, 'an access denied message'],
+  // Not a bare "captcha": small normal pages often say "protected by reCAPTCHA".
+  [/are you a robot|verify (that )?you are (a )?human|unusual traffic from your|complete the security check/i, 'a robot check'],
+];
+const withoutQuery = (u) => String(u || '').split(/[?#]/)[0];
+
+/** HTTP status of the main page. Scans saved before documentStatus existed fall back to the request list. */
+function documentStatusOf(s) {
+  if (s.documentStatus) return s.documentStatus;
+  const docs = (s.requests || []).filter((r) => r.resourceType === 'document' && withoutQuery(r.url) === withoutQuery(s.finalUrl));
+  return docs.length ? docs[docs.length - 1].status : null;
+}
+
+/**
+ * Signs that the site blocked the scan. A blocking status (401, 403, 429, 503) on the main
+ * page is enough by itself. Block-page wording counts only on a small page, so a normal
+ * page that happens to mention a captcha or the word forbidden is not flagged.
+ * Returns null when the page looks like it loaded normally.
+ */
+export function blockedPage(s) {
+  const status = documentStatusOf(s);
+  const text = `${s.title || ''} ${s.bodyText || ''}`;
+  const markers = uniq(BOT_WALL.filter(([re]) => re.test(text)).map(([, name]) => name));
+  const small = (s.htmlLength ? s.htmlLength < 6000 : true) && (s.requests || []).length < 15;
+  const statusBlocked = BLOCK_STATUS.has(status);
+  if (!statusBlocked && !(markers.length && small)) return null;
+  const reasons = [];
+  if (statusBlocked) reasons.push(`the main page answered HTTP ${status}`);
+  if (s.title) reasons.push(`page title "${String(s.title).slice(0, 80)}"`);
+  if (markers.length) reasons.push(`block page signs: ${markers.join(', ')}`);
+  reasons.push(`only ${(s.requests || []).length} network requests`);
+  return { status, markers, requestCount: (s.requests || []).length, reasons };
+}
+
 export const CHECKS = [
+  {
+    id: 'page_blocked',
+    severity: 'high',
+    title: 'The site blocked the automated browser, so tracking results are not reliable',
+    run: (f, s) => {
+      const b = blockedPage(s);
+      return b ? { evidence: `${b.reasons.join('; ')}.` } : null;
+    },
+    fix: 'This is not a tracking problem: the site\'s bot protection served a block page instead of the real one, so no tags could be checked. Check the page in a normal browser instead (Google Tag Assistant, or Chrome DevTools > Network), or ask the site owner to allow the scan.',
+  },
   {
     id: 'page_load_failed',
     severity: 'high',
@@ -453,6 +507,7 @@ export const CHECKS = [
 /** What is set up correctly, so the report isn't only bad news. */
 export function positives(f, s) {
   const out = [];
+  if (blockedPage(s)) return out;
   if (f.platform) out.push(`Platform: ${f.platform}.`);
   if (has(f.gtmContainers)) out.push(`Google Tag Manager installed (${f.gtmContainers.map((c) => c.id).join(', ')}).`);
   if (f.gtmContainers.some((c) => c.firstParty) || f.ga4.some((e) => e.firstParty))
@@ -493,7 +548,11 @@ const ORDER = { high: 0, medium: 1, low: 2, info: 3 };
 
 export function runChecks(facts, scan) {
   const findings = [];
+  // A blocked page shows the block page, not the site, so every other check would be
+  // judging the wrong page. Report the block (and a load failure, if any) and stop.
+  const blocked = Boolean(blockedPage(scan));
   for (const c of CHECKS) {
+    if (blocked && !['page_blocked', 'page_load_failed'].includes(c.id)) continue;
     const r = c.run(facts, scan);
     if (r) findings.push({ id: c.id, severity: c.severity, title: c.title, evidence: r.evidence, fix: c.fix });
   }

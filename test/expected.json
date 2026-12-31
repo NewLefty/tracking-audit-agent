@@ -1,7 +1,7 @@
 {
   "_comment": "Fixtures. Ones marked 'Real bug' reproduce a false positive or false negative found on a real site in December 2026.",
   "good.html": {
-    "mustExclude": ["no_tracking_found", "ga4_missing", "ga4_duplicate_page_view", "consent_mode_missing", "consent_mode_v2_incomplete", "cmp_without_consent_mode", "meta_pixel_missing_event_id", "meta_duplicate_pageview", "gclid_not_stored", "fbclid_not_stored", "forms_without_click_id_fields", "forms_missing_braid_fields", "tracking_requests_failed", "thank_you_no_conversion"],
+    "mustExclude": ["no_tracking_found", "ga4_missing", "ga4_duplicate_page_view", "consent_mode_missing", "consent_mode_v2_incomplete", "cmp_without_consent_mode", "meta_pixel_missing_event_id", "meta_duplicate_pageview", "gclid_not_stored", "fbclid_not_stored", "forms_without_click_id_fields", "forms_missing_braid_fields", "tracking_requests_failed", "thank_you_no_conversion", "page_blocked"],
     "maxHighOrMedium": 0
   },
   "duplicate-ga4.html": { "mustInclude": ["ga4_duplicate_page_view"], "mustExclude": ["consent_mode_missing", "ga4_missing"] },
@@ -9,7 +9,10 @@
   "cmp-no-consent.html": { "mustInclude": ["cmp_without_consent_mode"], "mustExclude": ["consent_mode_missing"] },
   "meta-problems.html": { "mustInclude": ["meta_pixel_missing_event_id", "meta_duplicate_pageview", "fbclid_not_stored"], "mustExclude": ["meta_script_no_events"] },
   "click-ids-lost.html": { "mustInclude": ["gclid_not_stored", "fbclid_not_stored", "forms_without_click_id_fields"], "mustExclude": ["meta_pixel_missing_event_id"] },
-  "no-tracking.html": { "mustInclude": ["no_tracking_found"], "mustExclude": ["forms_without_click_id_fields", "consent_mode_missing"] },
+  "no-tracking.html": { "mustInclude": ["no_tracking_found"], "mustExclude": ["forms_without_click_id_fields", "consent_mode_missing", "page_blocked"] },
+  "no-tracking-recaptcha.html": { "mustInclude": ["no_tracking_found"], "mustExclude": ["page_blocked"] },
+  "blocked-403-akamai.html": { "_note": "Real bug: a dealer site's bot protection served a page like this, and the audit said no tracking was found.", "mustInclude": ["page_blocked"], "mustExclude": ["no_tracking_found", "ga4_missing", "consent_mode_missing", "gclid_not_stored", "fbclid_not_stored", "no_google_ads_tag"], "maxHighOrMedium": 1, "evidenceIncludes": { "page_blocked": "HTTP 403" } },
+  "blocked-challenge-200.html": { "mustInclude": ["page_blocked"], "mustExclude": ["no_tracking_found"], "maxHighOrMedium": 1, "evidenceIncludes": { "page_blocked": "Imperva" } },
   "gtm-without-ga4.html": { "mustInclude": ["ga4_missing"], "mustExclude": ["no_tracking_found", "consent_mode_missing"] },
 
   "consent-denied-cookieless.html": {

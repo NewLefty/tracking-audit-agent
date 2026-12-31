@@ -29,6 +29,7 @@ export function summarize(results) {
       : {
           url: page.url,
           role: result.pageRole,
+          blocked: Boolean(result.blocked),
           gtm: result.detected.gtmContainers.map((c) => c.id),
           ga4: uniq(result.detected.ga4Events.map((e) => e.tid)),
           googleAds: uniq(result.detected.googleAds.map((a) => a.accountId)),
@@ -45,7 +46,8 @@ export function summarize(results) {
     ['googleAds', 'Google Ads account'],
     ['metaPixels', 'Meta pixel'],
   ]) {
-    const okRows = rows.filter((r) => !r.error);
+    // A blocked page shows no tags because the scan never saw the real page, so leave it out.
+    const okRows = rows.filter((r) => !r.error && !r.blocked);
     const all = uniq(okRows.flatMap((r) => r[key]));
     for (const id of all) {
       const missing = okRows.filter((r) => !r[key].includes(id));

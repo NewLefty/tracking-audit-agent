@@ -27,7 +27,7 @@ server.registerTool(
   {
     title: 'Audit a page\'s tracking setup',
     description:
-      'Loads one public web page in a headless browser as a first-time visitor arriving from an ad (a test Google click ID and fbclid on the URL) and reports Google Tag Manager containers, GA4 events, Google Ads tags, Meta pixel events, consent mode v2 as Google tags report it (gcd), consent banners, click ID storage, cross-domain link decoration and form click ID capture. Returns findings ranked by severity, each with evidence and a fix, plus what is working and the limits of the scan. Takes 10 to 30 seconds. The visit appears in the site\'s analytics as an ad visit.',
+      'Loads one public web page in a headless browser as a first-time visitor arriving from an ad (a test Google click ID and fbclid on the URL) and reports Google Tag Manager containers, GA4 events, Google Ads tags, Meta pixel events, consent mode v2 as Google tags report it (gcd), consent banners, click ID storage, cross-domain link decoration and form click ID capture. Returns findings ranked by severity, each with evidence and a fix, plus what is working and the limits of the scan. If the site\'s bot protection blocks the headless browser, it returns a page_blocked finding instead of tracking findings: then say tracking could not be checked, not that it is missing. Takes 10 to 30 seconds. The visit appears in the site\'s analytics as an ad visit.',
     inputSchema: {
       url: z.string().url().describe('Public page to audit, for example a landing page that receives ad traffic'),
       wait_seconds: z.number().min(0).max(20).optional().describe('Extra seconds to wait for late tags (default 4)'),

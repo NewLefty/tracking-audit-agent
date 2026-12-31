@@ -73,8 +73,10 @@ export async function scanPage(url, opts = {}) {
 
   const startedAt = new Date().toISOString();
   let loadError = null;
+  let documentStatus = null;
   try {
-    await page.goto(target.toString(), { waitUntil: 'load', timeout: timeoutMs });
+    const res = await page.goto(target.toString(), { waitUntil: 'load', timeout: timeoutMs });
+    documentStatus = res ? res.status() : null;
     // Some tags wait for scroll or idle time; nudge the page, then wait.
     await page.mouse.wheel(0, 800).catch(() => {});
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
@@ -151,6 +153,10 @@ export async function scanPage(url, opts = {}) {
       }));
       return {
         title: document.title,
+        // A short sample of the visible text and the page size, so the checks can tell
+        // a bot-protection block page from a real page.
+        bodyText: (document.body ? document.body.innerText : '').replace(/\s+/g, ' ').trim().slice(0, 1500),
+        htmlLength: document.documentElement ? document.documentElement.outerHTML.length : 0,
         dataLayer: Array.isArray(window.dataLayer) ? toPlain(window.dataLayer.slice(0, 100)) : null,
         localStorage: dump(window.localStorage),
         sessionStorage: dump(window.sessionStorage),
@@ -158,7 +164,7 @@ export async function scanPage(url, opts = {}) {
         iframeCount: document.querySelectorAll('iframe').length,
       };
     })
-    .catch(() => ({ title: '', dataLayer: null, localStorage: {}, sessionStorage: {}, forms: [], iframeCount: 0 }));
+    .catch(() => ({ title: '', bodyText: '', htmlLength: 0, dataLayer: null, localStorage: {}, sessionStorage: {}, forms: [], iframeCount: 0 }));
 
   const cookies = (await context.cookies()).map((c) => ({
     name: c.name,
@@ -177,6 +183,7 @@ export async function scanPage(url, opts = {}) {
     finalUrl,
     startedAt,
     loadError,
+    documentStatus,
     requests,
     cookies,
     ...pageState,

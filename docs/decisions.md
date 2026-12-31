@@ -69,3 +69,9 @@ Newest first. Each entry: what was decided, the options considered, and why.
 ## 2026-12-04: Repository
 
 - The code lives in its own portfolio repository.
+
+## 2026-12-30: Bot-protected pages
+
+- A dealer site behind Akamai served the headless browser a 403 "Access Denied" page, and the audit reported "no tracking found". The same page in a normal browser loads two Google Tag Manager containers, GA4, Google Ads and more.
+- The audit now checks for a block first: a 401, 403, 429 or 503 status on the main page, or block-page wording (Akamai, Cloudflare, Imperva, HUMAN, DataDome, "Access Denied", robot checks) on a small page. When it finds one it reports only `page_blocked` and skips the other checks, since they would be judging the block page. `compare_pages` leaves blocked pages out of its missing-tag comparison.
+- Wording only counts on a small page (under 6,000 characters of HTML and under 15 requests), and a bare "captcha" does not count, so a small tag-free contact page that says "protected by reCAPTCHA" still gets `no_tracking_found`. Few requests alone is not treated as a block, because a genuinely tag-free page can also load very little.

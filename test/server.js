@@ -19,7 +19,9 @@ export async function startFixtureServer() {
     const file = fixtureFile(new URL(req.url, 'http://x').pathname);
     try {
       const body = await readFile(file);
-      res.writeHead(200, { 'content-type': file.endsWith('.js') ? 'text/javascript' : 'text/html' });
+      // Practice block pages named blocked-403-*.html answer 403, like a bot wall.
+      const status = path.basename(file).startsWith('blocked-403-') ? 403 : 200;
+      res.writeHead(status, { 'content-type': file.endsWith('.js') ? 'text/javascript' : 'text/html' });
       res.end(body);
     } catch {
       res.writeHead(404).end();

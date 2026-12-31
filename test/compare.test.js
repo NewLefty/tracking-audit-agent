@@ -42,3 +42,16 @@ test('compare passes a thank-you page that sends conversions everywhere', async 
   assert.ok(!out.findings.some((f) => f.id === 'thank_you_no_conversion'), JSON.stringify(out.findings));
   assert.ok(!out.findings.some((f) => f.id === 'tag_missing_on_some_pages' && f.title.includes('GTM-GOOD123')));
 });
+
+test('compare leaves a blocked page out of the missing-tag comparison', async () => {
+  const out = await comparePages(
+    [
+      { url: `${srv.origin}/good.html`, role: 'landing' },
+      { url: `${srv.origin}/blocked-403-akamai.html`, role: 'landing' },
+    ],
+    { routeHandler: srv.offline, waitMs: 500 },
+  );
+  assert.equal(out.rows[1].blocked, true);
+  assert.ok(out.rows[1].findings.includes('high:page_blocked'));
+  assert.ok(!out.findings.some((f) => f.id === 'tag_missing_on_some_pages'), JSON.stringify(out.findings));
+});

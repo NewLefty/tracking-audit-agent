@@ -1,6 +1,6 @@
 import { scanPage } from './scan.js';
 import { classify } from './classify.js';
-import { runChecks, positives } from './rules.js';
+import { runChecks, positives, blockedPage } from './rules.js';
 
 /**
  * Full audit of one URL: scan, classify, check.
@@ -15,6 +15,7 @@ export async function auditUrl(url, opts = {}) {
 export function buildResult(scan, durationMs = null) {
   const facts = classify(scan);
   const findings = runChecks(facts, scan);
+  const blocked = blockedPage(scan);
   const counts = { high: 0, medium: 0, low: 0, info: 0 };
   for (const f of findings) counts[f.severity]++;
   return {
@@ -26,6 +27,8 @@ export function buildResult(scan, durationMs = null) {
     pageRole: scan.pageRole || 'landing',
     landedWithClickIds: scan.clickIds || null,
     requestCount: scan.requests.length,
+    documentStatus: blocked ? blocked.status : scan.documentStatus ?? null,
+    blocked,
     counts,
     findings,
     working: positives(facts, scan),
@@ -53,6 +56,7 @@ export function buildResult(scan, durationMs = null) {
       'Conversions that fire after a form submit or purchase are not triggered. Audit the thank-you page itself (page role thank_you) to see those.',
       'The visit carries test click IDs, so it shows up in the site\'s analytics as an ad visit. Auditing a thank-you page can record a test conversion: only do that on sites you own or have permission to test.',
       'Consent defaults can depend on the visitor\'s region. This scan sees the defaults for wherever the scanning machine is.',
+      'Sites with bot protection (Akamai, Cloudflare and similar) can refuse the headless browser. When the scan sees a block page it reports that instead of tracking findings; check those sites in a normal browser.',
     ],
   };
 }
